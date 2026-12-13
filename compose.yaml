@@ -1,0 +1,39 @@
+services:
+  frontend:
+    build: .
+    ports:
+      - "127.0.0.1:${SANTA_PORT:-8081}:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/api/v1/openapi.yaml"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+      start_interval: 2s
+
+  backend:
+    build:
+      context: ${BACKEND_DIR:-../secret-santa}
+      # The upstream Dockerfile requires an untracked config.yaml.
+      dockerfile_inline: |
+        FROM golang:1.27-alpine AS build
+        WORKDIR /app
+        COPY go.mod go.sum ./
+        RUN go mod download
+        COPY api/ api/
+        COPY cmd/ cmd/
+        COPY docs/ docs/
+        COPY internal/ internal/
+        RUN CGO_ENABLED=0 go build -trimpath -buildvcs=false -o /secret-santa ./cmd
+
+        FROM scratch
+        COPY --from=build /secret-santa /secret-santa
+        COPY --chmod=0444 config.yaml.sample /config.yaml
+        USER 65532:65532
+        ENTRYPOINT ["/secret-santa", "-config", "/config.yaml"]
+    environment:
+      API_ADDRESS: "0.0.0.0:8080"
+    restart: unless-stopped

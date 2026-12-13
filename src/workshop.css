@@ -1,0 +1,155 @@
+body:has(dialog[open]) { overflow: hidden; }
+dialog {
+  width: min(94%, 490px);
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 30px;
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+  box-shadow: 0 18px 70px #00302b29;
+  color: inherit;
+  background: white;
+}
+dialog::backdrop {
+  background: #103c47a6;
+  backdrop-filter: blur(4px);
+}
+dialog[open] { animation: appear .24s ease-out; }
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+}
+dialog section {
+  position: relative;
+  padding: 26px 28px 28px;
+  background: linear-gradient(var(--light), white 165px);
+}
+dialog p { color: #405d60; line-height: 1.4; margin-top: 16px; }
+dialog .art { width: 90px; margin: 0 auto 8px; }
+dialog h2 {
+  text-align: center;
+  font-size: 30px;
+  letter-spacing: -.03em;
+  font-weight: 1000;
+  line-height: 1.12;
+  color: var(--ink);
+  outline: none;
+}
+dialog button, dialog a { font-weight: 850; }
+.close {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  display: grid;
+  place-items: center;
+  background: white;
+  border: 1px solid var(--shadow);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+}
+.primary, .secondary {
+  min-height: 48px;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  padding: 8px;
+  text-decoration: none;
+  text-align: center;
+}
+.primary {
+  color: white;
+  margin-top: 20px;
+  background: var(--ink);
+  font-size: 17px;
+}
+.secondary { color: var(--ink); margin-top: 8px; background: var(--light); }
+dialog button:active, dialog a:active { filter: brightness(.91); }
+fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
+fieldset:disabled { opacity: .7; }
+dialog label, .output, .participant, .confirm {
+  display: block;
+  margin-top: 16px;
+  font-weight: 850;
+  overflow-wrap: anywhere;
+}
+.output > div {
+  display: flex;
+  gap: 6px;
+  background: var(--light);
+  border-radius: 14px;
+  padding: 5px;
+  margin-top: 7px;
+}
+input, textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border: 1.5px solid #bdd4d6;
+  border-radius: 12px;
+  padding: 11px 12px;
+  margin: 7px 0 0;
+  background: white;
+  font-size: 16px;
+  font-weight: 650;
+}
+textarea { resize: vertical; max-height: 25svh; }
+input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
+input::placeholder, textarea::placeholder { color: #647d82; opacity: 1; }
+.output input { background: transparent; padding: 7px; border: 0; margin: 0; }
+.output button {
+  background: white;
+  color: var(--ink);
+  padding: 0 10px;
+  min-height: 44px;
+  font-size: 15px;
+  white-space: nowrap;
+  border-radius: 10px;
+}
+.participant {
+  background: var(--light);
+  padding: 12px;
+  border-radius: 17px;
+  position: relative;
+}
+.remove { position: absolute; top: 1px; right: 6px; min-height: 44px; padding: 0 8px; font-size: 14px; color: var(--ink); }
+.error, .confirm p { font-size: 15px; padding: 12px; border-radius: 14px; background: #fff1e0; color: #913624; }
+.note { font-size: 14px; }
+.key-actions { display: flex; gap: 8px; }
+.key-actions button { line-height: 1.15; font-size: 15px; }
+input[hidden] { display: none; }
+.recipient {
+  margin-top: 22px;
+  text-align: center;
+  background: var(--light);
+  color: var(--ink);
+  font-size: 32px;
+  font-weight: 1000;
+  padding: 25px 15px;
+  border-radius: 20px;
+  overflow-wrap: anywhere;
+}
+.guide { --ink: #075f4d; --light: #e6faf1; --shadow: #b6ebd7; }
+.guide h2 { margin: 22px auto 28px; }
+.guide section > div { display: flex; gap: 12px; align-items: flex-start; margin: 18px auto; }
+.guide .art { width: 17%; flex-shrink: 0; }
+.guide strong { display: block; color: var(--ink); font-size: 18px; font-weight: 950; margin-bottom: 4px; }
+.guide p { margin: 0; }
+@media (max-width: 560px) {
+  dialog {
+    width: 100%;
+    margin: auto 0 0;
+    border-radius: 26px 26px 0 0;
+    max-height: 94dvh;
+  }
+  dialog section { padding: 17px 18px max(23px, env(safe-area-inset-bottom)); }
+  dialog h2 { font-size: 26px; }
+  dialog .art { width: 78px; }
+  dialog p { font-size: 15px; }
+  .guide h2 { margin-top: 40px; }
+}
+@media (max-height: 620px) {
+  dialog section > .art { display: none; }
+  dialog h2 { font-size: 23px; margin: 8px 36px 20px; }
+}

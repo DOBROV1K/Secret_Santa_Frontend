@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { request } from './api';
 import { Artwork } from './Artwork';
+import { DrawScene, KeyScene, Unseal, useCelebration } from './Scenes';
+import { reducedMotion } from './Motion';
 import './workshop.css';
 
 function useRequest() {
@@ -22,7 +25,7 @@ function useRequest() {
   return { pending, error, setError, run };
 }
 
-function Sheet({ open, onClose, type, title, children }) {
+function Sheet({ open, onClose, type, title, scene, children }) {
   const dialog = useRef(null);
   const heading = useRef(null);
   useEffect(() => {
@@ -46,8 +49,8 @@ function Sheet({ open, onClose, type, title, children }) {
           <path d="M4 4L16 16M16 4L4 16" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/>
         </svg>
       </button>
-      {type !== 'guide' && <Artwork type={type}/>}
-      <h2 id={type + '-title'} tabIndex="-1" ref={heading}>{title}</h2>
+      {type !== 'guide' && !scene && <Artwork type={type}/>}
+      <h2 className={scene ? "scene-title" : undefined} id={type + '-title'} tabIndex="-1" ref={heading}>{title}</h2>
       {children}
     </section>
   </dialog>;
@@ -100,11 +103,22 @@ function Confirm({ children, confirmText, onConfirm }) {
 
 function Keys({ open, onClose, keys, setKeys }) {
   const { pending, error, run } = useRequest();
-  function generate() { run('keys', undefined, setKeys); }
+  const scene = useCelebration(open, 2050);
+  function generate() {
+    run('keys', undefined, result => {
+      setKeys(result);
+      scene.play();
+    });
+  }
 
   useEffect(() => {
     if (open && !keys && !pending) generate();
   }, [open]);
+
+  if (scene.playing) return <Sheet type="keys" title="Ваша пара ключей" scene open={open} onClose={onClose}>
+    <KeyScene/>
+    <button className="skip" onClick={scene.skip}>Пропустить</button>
+  </Sheet>;
 
   return <Sheet type="keys" title={keys ? 'Ваши ключи' : 'Получить ключи'} open={open} onClose={onClose}>
     {pending && <p role="status">Создаём ключи…</p>}
@@ -132,6 +146,7 @@ function Draw({ open, onClose }) {
   const [rows, setRows] = useState(() => [blankParticipant(1), blankParticipant(2)]);
   const nextId = useRef(3);
   const [letters, setLetters] = useState(null);
+  const scene = useCelebration(open, 4050);
   const { pending, error, setError, run } = useRequest();
 
   function edit(row, field, value) {
@@ -141,8 +156,8 @@ function Draw({ open, onClose }) {
 
   function add() {
     const id = nextId.current++;
-    setRows([...rows, blankParticipant(id)]);
-    requestAnimationFrame(() => document.getElementById('participant-' + id)?.focus());
+    flushSync(() => setRows([...rows, blankParticipant(id)]));
+    document.getElementById('participant-' + id)?.focus();
   }
 
   function draw(event) {
@@ -160,8 +175,17 @@ function Draw({ open, onClose }) {
     if (new Set(participants.map(person => person.public_key)).size !== participants.length) {
       return setError('Ключи повторяются. Каждому участнику нужен свой публичный ключ.');
     }
-    run('assignments', { participants }, setLetters);
+    run('assignments', { participants }, result => {
+      setLetters(result);
+      scene.play();
+      if (!reducedMotion.matches && !document.hidden) navigator.vibrate?.(35);
+    });
   }
+
+  if (scene.playing) return <Sheet type="draw" title="Санта раздаёт письма" scene open={open} onClose={onClose}>
+    <DrawScene letters={letters}/>
+    <button className="skip" onClick={scene.skip}>Пропустить</button>
+  </Sheet>;
 
   return <Sheet type="draw" title={letters ? 'Письма готовы!' : 'Жеребьёвка'} open={open} onClose={onClose}>
     {letters ? <>
@@ -230,10 +254,10 @@ function Letter({ open, onClose, myKey }) {
     });
   }
 
-  return <Sheet type="letter" title={recipient ? 'Вы дарите подарок' : 'Открыть письмо'} open={open}
+  return <Sheet type="letter" scene={!!recipient} title={recipient ? 'Вы дарите подарок' : 'Открыть письмо'} open={open}
     onClose={() => { setRecipient(''); onClose(); }}>
     {recipient ? <>
-      <div className="recipient" role="status">{recipient}</div>
+      <Unseal recipient={recipient}/>
       <p>Пусть ваше имя останется в тайне до вручения подарка!</p>
       <button onClick={() => { setRecipient(''); onClose(); }} className="primary">Скрыть и закрыть</button>
     </> : <form onSubmit={decrypt}>

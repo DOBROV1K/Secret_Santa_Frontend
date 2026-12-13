@@ -5,6 +5,7 @@ import { Winter, Artwork } from './Artwork';
 import { Friends } from './Characters';
 import { Workshop } from './Workshop';
 import './home.css';
+import { Flurries } from './Motion';
 
 const actions = [
   { id: 'keys', title: 'Получить ключи', detail: 'Для участия в игре' },
@@ -42,6 +43,7 @@ function Home() {
         <span aria-hidden="true">?</span> Как это работает?
       </button>
     </main>
+    <Flurries/>
     <Workshop active={active} onClose={() => setActive(null)}/>
   </>;
 }

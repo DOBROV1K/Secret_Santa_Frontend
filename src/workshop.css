@@ -119,17 +119,6 @@ input::placeholder, textarea::placeholder { color: #647d82; opacity: 1; }
 .key-actions { display: flex; gap: 8px; }
 .key-actions button { line-height: 1.15; font-size: 15px; }
 input[hidden] { display: none; }
-.recipient {
-  margin-top: 22px;
-  text-align: center;
-  background: var(--light);
-  color: var(--ink);
-  font-size: 32px;
-  font-weight: 1000;
-  padding: 25px 15px;
-  border-radius: 20px;
-  overflow-wrap: anywhere;
-}
 .guide { --ink: #075f4d; --light: #e6faf1; --shadow: #b6ebd7; }
 .guide h2 { margin: 22px auto 28px; }
 .guide section > div { display: flex; gap: 12px; align-items: flex-start; margin: 18px auto; }

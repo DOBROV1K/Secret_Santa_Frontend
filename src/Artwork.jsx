@@ -1,6 +1,6 @@
 import { Spark, Tree, Gingerbread, Snowflake } from './Characters';
 
-function Key() {
+export function Key() {
   return <g transform="rotate(39 70 60)">
     <path d="M61 49V105L70 113L77 107V101H91V88H78V81H88V70H77V49Z" fill="#ffbd21" stroke="#ad5b17" strokeWidth="4"/>
     <path d="M66 61V102" stroke="#ffed84" strokeWidth="4"/>
@@ -69,9 +69,9 @@ function Garland() {
         {Array.from({ length: 8 }, (_, i) => {
           const t = (i + .5) / 8;
           const tilt = Math.atan((104 - t*208) / 220) * 57.3 + (i % 2 ? 10 : -10);
-          return <g key={i} style={{ color: bulbs[(n + i) % bulbs.length] }} transform={`translate(${440*t} ${208*t*(1-t)}) rotate(${tilt})`}>
-            <circle className="glow" cy="20" r="15" fill="currentColor" style={{animationDelay: `-${i*.7}s`}}/>
-            <path d="M-5 9C-11 17-7 32 0 32S11 17 5 9Z" fill="currentColor"/>
+          return <g key={i} style={{ color: bulbs[(n + i) % bulbs.length], '--wave': ((n * 8 + i) % 16 - 16) * .19 + 's' }} transform={`translate(${440*t} ${208*t*(1-t)}) rotate(${tilt})`}>
+            <circle className="glow" cy="20" r="15" fill="currentColor"/>
+            <path className="bulb" d="M-5 9C-11 17-7 32 0 32S11 17 5 9Z" fill="currentColor"/>
             <path d="M-3.5 15Q-5 19-3 23" stroke="white" opacity=".8" strokeLinecap="round" strokeWidth="2.8" fill="none"/>
             <rect x="-6" y="-1" width="12" height="12" rx="3" fill="#1b524c"/>
           </g>;
@@ -83,18 +83,18 @@ function Garland() {
 function Forest() {
   return <div className="landscape">
     <svg viewBox="0 0 320 210" className="left-bank">
+      <g transform="translate(51 127) rotate(19) scale(.59)"><Gingerbread/></g>
       <g transform="translate(18 92) scale(.65)"><Tree/></g>
       <g transform="translate(87 25) rotate(-7) scale(1.25)"><Tree decorated/></g>
       <g transform="translate(163 105) rotate(6) scale(.64)"><Tree/></g>
       <path d="M0 156Q47 141 88 164Q144 149 199 178L320 210H0" fill="#eaf8ff"/>
-      <g transform="translate(40 157) rotate(19) scale(.59)"><Gingerbread/></g>
     </svg>
     <svg viewBox="0 0 320 210" className="right-bank">
+      <g transform="translate(133 141) rotate(-15) scale(.71)"><Gingerbread/></g>
       <g transform="translate(175 69) rotate(-4) scale(.85)"><Tree/></g>
       <g transform="translate(253 26) rotate(5) scale(1.26)"><Tree decorated/></g>
       <g transform="translate(320 99) scale(.73)"><Tree/></g>
       <path d="M0 210Q43 200 116 171Q170 153 197 167Q251 149 320 163V210" fill="#eaf8ff"/>
-      <g transform="translate(135 164) rotate(-15) scale(.71)"><Gingerbread/></g>
     </svg>
   </div>;
 }
@@ -110,7 +110,9 @@ export function Winter() {
     <div className="snow">
       {Array.from({length: 55}, (_, i) => <i key={i} style={{
         left: (i * 61.8 % 100) + '%', width: (3 + i % 6) + 'px',
-        animationDuration: (12 + i * 7 % 13) + 's', animationDelay: -(i * 19.1 % 24) + 's',
+        opacity: .23 + (i % 6) * .065, '--drift': (i % 2 ? -1 : 1) * (12 + i % 23) + 'px',
+        animationDuration: (23 - 2.5 * (i % 6) + i % 5) + 's',
+        animationDelay: -(i * 13.3 % 29) + 's',
       }}/>)}
     </div>
   </div>;

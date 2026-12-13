@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 
 function Santa() {
   return <g strokeLinejoin="round" strokeLinecap="round">
-    {/* Coat and fluffy white beard */}
     <path d="M155 220Q160 158 231 157H308Q377 158 385 220Z" fill="#ff4248" stroke="#ba293c" strokeWidth="4"/>
     <path d="M172 215Q185 181 222 187H324Q360 178 370 215" fill="#dc223d"/>
     <g className="santa-head">
@@ -27,7 +26,6 @@ function Santa() {
       <path d="M270 151C246 134 234 164 212 151C211 174 244 187 270 166C296 187 329 174 328 151C306 164 294 134 270 151" fill="#fff" stroke="#92b2bd" strokeWidth="3"/>
       <ellipse cx="270" cy="145" rx="17.5" ry="12.5" fill="#ff8671" stroke="#ce5349" strokeWidth="3"/>
       <ellipse cx="265" cy="141" rx="6" ry="3" fill="#ffd0ad"/>
-      {/* Hat */}
       <path fill="#fa3945" stroke="#ae2e3e" strokeWidth="4" d="M198 92C196 48 231 16 269 12Q318 5 355 58L320 56L339 90Z"/>
       <path fill="#d9243f" d="M255 73Q273 36 311 39Q329 41 349 56L319 53L336 83Z"/>
       <path d="M299 43Q320 48 334 80" fill="none" stroke="#ae2e3e" strokeWidth="4"/>

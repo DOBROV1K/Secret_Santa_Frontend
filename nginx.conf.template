@@ -6,7 +6,6 @@ server {
     gzip_types application/javascript text/css image/svg+xml;
 
     location /api/v1/ {
-        # Docker DNS picks up a new backend address after a container restart.
         resolver 127.0.0.11 valid=10s ipv6=off;
         set $api_origin "${SANTA_API_URL}";
         proxy_pass $api_origin;

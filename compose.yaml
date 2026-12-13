@@ -17,7 +17,6 @@ services:
   backend:
     build:
       context: ${BACKEND_DIR:-../secret-santa}
-      # The upstream Dockerfile requires an untracked config.yaml.
       dockerfile_inline: |
         FROM golang:1.27-alpine AS build
         WORKDIR /app

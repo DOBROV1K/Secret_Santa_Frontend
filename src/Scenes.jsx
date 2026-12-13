@@ -4,7 +4,6 @@ import { Spark, Snowflake } from './Characters';
 import { reducedMotion } from './Motion';
 import './scenes.css';
 
-// Save API results immediately. Skipping or closing a scene must never repeat a draw.
 export function useCelebration(open, duration) {
   const [playing, setPlaying] = useState(false);
   const visible = useRef(open);
